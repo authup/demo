@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Kontor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..7&display=swap">
+<style>
+:root{color-scheme:light;--ink:#191a1c;--soft:#5d6066;--line:#e9e9e7;--side:#f8f8f6;--hover:#f1f1ee;--accent:#f0501e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:450 15px/1.4 Inter,system-ui,sans-serif;font-feature-settings:"cv11","ss03";-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+aside{display:flex;flex-direction:column;gap:20px;padding:16px 12px;background:var(--side);border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px;font-size:17px;font-weight:650;letter-spacing:-.02em}
+.brand svg{width:26px;height:26px}
+nav{display:grid;gap:1px}
+nav a{display:flex;align-items:center;gap:11px;min-height:38px;padding:0 10px;border-radius:8px;color:#43464b;font-weight:500}
+nav a:hover{background:var(--hover)}nav a[aria-current]{background:#ebebe7;color:var(--ink);font-weight:600}
+nav svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.me{display:flex;align-items:center;gap:10px;margin-top:auto;padding:4px 8px;line-height:1.25}.me small{display:block;font-size:13px;color:var(--soft)}
+.av{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;font-size:10.5px;font-weight:650;letter-spacing:.01em}.me .av{width:32px;height:32px;font-size:12.5px}
+main{padding:0 32px 32px}
+.top{display:flex;align-items:center;gap:10px;height:64px}
+h1{margin:0;flex:1;font-size:20px;font-weight:650;letter-spacing:-.02em}
+.find{display:flex;align-items:center;gap:8px;width:220px;height:36px;padding:0 11px;border:1px solid var(--line);border-radius:9px;color:var(--soft)}
+.find input{width:100%;border:0;outline:0;background:none;color:var(--ink)}.find:focus-within{border-color:#b9bab8}
+.find svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.new{height:36px;padding:0 14px;border:0;border-radius:9px;background:var(--ink);color:#fff;font-weight:550;cursor:pointer}
+.sum{display:grid;grid-template-columns:96px 206px minmax(0,1fr);gap:0 36px;align-items:end;padding:6px 0 22px}
+.sum dt{color:var(--soft);font-size:14px}.sum dd{margin:1px 0 0;font-size:38px;line-height:1.1;font-weight:600;letter-spacing:-.04em}#value{font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+.stages{display:flex;gap:3px}.stages div{flex-basis:0;min-width:98px;transition:flex-grow .75s cubic-bezier(.2,.8,.2,1)}
+.stages i{display:block;height:10px;border-radius:3px}.stages span{display:block;margin-bottom:7px;font-size:14px;white-space:nowrap;color:var(--soft)}.stages b{font-weight:600;color:var(--ink)}
+table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+th{height:34px;padding:0 12px 0 0;border-block:1px solid var(--line);text-align:left;font-size:13.5px;font-weight:500;color:var(--soft)}
+td{height:37px;padding:0 12px 0 0;border-bottom:1px solid #f1f1ef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+tbody tr:hover td{background:#fafaf8}
+td:last-child,th:last-child{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}td:last-child{font-weight:550}
+.co{display:flex;align-items:center;gap:11px;font-weight:600;letter-spacing:-.005em}.co svg{width:24px;height:24px;flex:none;border-radius:6px}
+.own,.st{display:flex;align-items:center;gap:8px}.steps{display:flex;gap:2px}.steps i{width:5px;height:13px;border-radius:2px;background:#e3e3df}
+.mut{color:#43464b}
+::view-transition-old(root){display:none}::view-transition-new(root){animation:none}
+::view-transition-group(*){animation-duration:.75s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(*),::view-transition-new(*){animation-duration:.2s}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.stages div{transition:none}}
+@media(max-width:860px){.app{display:block}aside{flex-direction:row;align-items:center;gap:8px;border:0;border-bottom:1px solid var(--line);overflow-x:auto}nav{display:flex}nav a,.brand,.brand svg{flex:none}nav svg{display:none}.me{display:none}.stages span{font-size:13px}main{padding:0 16px 90px}.find{display:none}.sum{grid-template-columns:auto auto;gap:16px 32px}.sum>:last-child{grid-column:1/-1}.wide{overflow-x:auto}table{min-width:760px}.stages div{min-width:0}.stages span{overflow:hidden;text-overflow:ellipsis}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+<div class="brand"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#f0501e"/><path d="M8 6.5v13M18 6.5 11.5 13 18 19.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Kontor</div>
+<nav aria-label="Main">
+<a href="#deals"><svg viewBox="0 0 18 18"><path d="M2.5 10.5h3.5l1.2 2h3.6l1.2-2h3.5M4.2 3.5h9.6l1.7 7v4h-13v-4z"/></svg>Inbox</a>
+<a href="#deals" aria-current="page"><svg viewBox="0 0 18 18"><path d="M3 3v12M7 3v8M11 3v10M15 3v5"/></svg>Deals</a>
+<a href="#deals"><svg viewBox="0 0 18 18"><path d="M3 15.5V3.5h7v12M10 7.5h5v8M2 15.5h14M5.5 6.5h2M5.5 9.5h2M5.5 12.5h2"/></svg>Companies</a>
+<a href="#deals"><svg viewBox="0 0 18 18"><circle cx="9" cy="6" r="3"/><path d="M3 15.5c.4-3.2 2.7-5 6-5s5.6 1.8 6 5"/></svg>People</a>
+<a href="#deals"><svg viewBox="0 0 18 18"><path d="M2.5 13.5 7 8.5l3 3 5.5-7M11.5 4.5h4v4"/></svg>Reports</a>
+</nav>
+<div class="me"><span class="av" id="initials" style="background:#ffd9cb;color:#8a2b0c"></span><span><b style="font-weight:600" id="user"></b><small id="tenant" style="text-transform:capitalize"></small></span></div>
+</aside>
+<main id="deals">
+<div class="top"><h1>Deals</h1><label class="find"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search deals"></label><button class="new" type="button">New deal</button></div>
+<dl class="sum" style="margin:0"><div><dt>Open deals</dt><dd id="count"></dd></div><div><dt>Pipeline value</dt><dd id="value"></dd></div><div class="stages" id="stages"></div></dl>
+<div class="wide"><table><thead><tr><th style="width:27%">Company</th><th style="width:14%">Region</th><th style="width:20%">Stage</th><th style="width:16%">Owner</th><th style="width:11%">Closes</th><th style="width:12%">Value</th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+</div>
+<script>
+{
+const STAGES = [['Qualified', '#f9d5c7'], ['Proposal', '#f6ab8d'], ['Negotiation', '#f27a50'], ['Closing', '#d63f10']];
+const OWNERS = { Jonas: ['JB', '#d5e6f7', '#1c4a76'], Mei: ['ML', '#dcefd9', '#2a5a24'], Sofia: ['SR', '#eadff8', '#553087'], Tom: ['TK', '#fbe7b8', '#6b4a00'] };
+const LOGOS = {
+'Aldermoor Foods': ['#1f6f4a', '<path d="M12 5c5 2 6 8 0 14-6-6-5-12 0-14z"/>'],
+'Andina Coffee': ['#7a3b1d', '<circle cx="12" cy="12" r="6.5"/><path d="M8 17c1-5 7-5 8-10" stroke="#7a3b1d" stroke-width="2" fill="none"/>'],
+'Brightwell Clinics': ['#0f7fb8', '<path d="M9.5 5h5v4.5H19v5h-4.5V19h-5v-4.5H5v-5h4.5z"/>'],
+'Casa Lindo Hotels': ['#b4412c', '<path d="M5 19v-7a7 7 0 0 1 14 0v7h-4.5v-7a2.5 2.5 0 0 0-5 0v7z"/>'],
+'Kitano Optics': ['#191a1c', '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3" fill="#191a1c"/>'],
+'Lotus Bay Ferries': ['#12807a', '<path d="M4 13h16l-3 5H7zM11 5l6 6.5h-6z"/>'],
+'Mirae Robotics': ['#4b3fd1', '<path d="M5 18V6h3.5L12 11l3.5-5H19v12h-3.5v-6L12 16.5 8.5 12v6z"/>'],
+'Nordhavn Cycles': ['#1d3f72', '<path d="M6 18V6h3l6 7.5V6h3v12h-3l-6-7.5V18z"/>'],
+'Prairie Grain Co.': ['#c58a12', '<path d="M11 19V5h2v14zM5 8c3 0 5 1.5 5 5-3 0-5-1.5-5-5zM19 8c-3 0-5 1.5-5 5 3 0 5-1.5 5-5z"/>'],
+'Redwood Modular': ['#9c2f2f', '<path d="M5 5h6.3v6.3H5zM12.7 5H19v6.3h-6.3zM5 12.7h6.3V19H5z"/>'],
+'Saigon Paperworks': ['#d9485f', '<path d="M6 5h8l4 4v10H6z"/><path d="M9 12h6M9 15h6" stroke="#d9485f" stroke-width="1.7"/>'],
+'Tidewater Rail': ['#2c5d63', '<path d="M4 7h16v3H4zM4 12h11v3H4zM4 17h6v2H4z"/>'],
+'Velden Acoustics': ['#5a2a82', '<path d="M5 10h2.5v4H5zM8.8 7h2.5v10H8.8zM12.6 5h2.5v14h-2.5zM16.4 9h2.5v6h-2.5z"/>'],
+};
+const $ = (id) => document.getElementById(id);
+const money = (v) => '€' + v.toLocaleString('en-US');
+let data; let shown = { n: 0, v: 0 };
+
+$('stages').innerHTML = STAGES.map(([name, color]) => `<div><span>${name} <b></b></span><i style="background:${color}"></i></div>`).join('');
+
+function row(d) {
+    const [initials, bg, fg] = OWNERS[d.owner];
+    const id = d.name.replace(/\W+/g, '-').toLowerCase();
+    return `<tr style="view-transition-name:${id}"><td><span class="co"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><rect width="24" height="24" fill="${LOGOS[d.name][0]}"/>${LOGOS[d.name][1]}</svg>${d.name}</span></td><td class="mut">${d.region}</td><td><span class="st"><span class="steps" aria-hidden="true">${STAGES.map((s, i) => `<i${i <= d.stage ? ` style="background:${STAGES[d.stage][1]}"` : ''}></i>`).join('')}</span>${STAGES[d.stage][0]}</span></td><td><span class="own"><span class="av" style="background:${bg};color:${fg}" aria-hidden="true">${initials}</span>${d.owner}</span></td><td class="mut">${d.closes}</td><td>${money(d.value)}</td></tr>`;
+}
+function count(n, v, animate) {
+    const from = shown; shown = { n, v };
+    const start = performance.now();
+    const tick = (now) => {
+        const t = animate ? Math.min(1, (now - start) / 750) : 1; const e = 1 - (1 - t) ** 3;
+        $('count').textContent = Math.round(from.n + (n - from.n) * e);
+        $('value').textContent = money(t === 1 ? v : Math.round((from.v + (v - from.v) * e) / 100) * 100);
+        if (t < 1 && shown.v === v) requestAnimationFrame(tick);
+    };
+    tick(start);
+}
+function draw(animate) {
+    const term = $('q').value.trim().toLowerCase();
+    const list = data.deals.filter((d) => d.name.toLowerCase().includes(term));
+    const motion = animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const table = () => { $('rows').innerHTML = list.map(row).join('') || '<tr><td colspan="6" class="mut">No deals.</td></tr>'; };
+    if (motion && document.startViewTransition) document.startViewTransition(table); else table();
+    // the totals are the server's, over every row the user may see
+    count(data.count, data.value, motion);
+    [...$('stages').children].forEach((el, i) => {
+        const stage = data.stages.find((s) => s.stage === i) ?? { count: 0, value: 1 };
+        el.style.flexGrow = stage.value;
+        el.querySelector('b').textContent = stage.count;
+    });
+}
+async function load(animate) {
+    const response = await fetch('/api/deals');
+    if (!response.ok) { location.href = '/'; return; }
+    data = await response.json();
+    $('user').textContent = data.user.name;
+    $('tenant').textContent = data.user.tenant;
+    $('initials').textContent = data.user.name.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase();
+    draw(animate);
+}
+$('q').addEventListener('input', () => draw(false));
+// coming back to the app shows the current list
+addEventListener('focus', () => load(true));
+load(false);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+# Authup reads this file on startup and creates what is missing.
+# https://authup.org/guide/deployment/provisioning
+
+policies:
+  # The rule of the demo. Change it in the admin console, not here: an existing
+  # policy is left alone on the next start.
+  - attributes:
+      name: visible-deals
+      displayName: Visible deals
+      type: attributes
+    extraAttributes:
+      query:
+        status:
+          $eq: active
+
+permissions:
+  - attributes:
+      name: deal_read
+      displayName: Read deals
+    relations:
+      policies:
+        - system.default # needs a grant, and keeps to the realm of the user
+        - visible-deals
+
+roles:
+  - attributes:
+      name: sales
+      displayName: Sales
+    relations:
+      globalPermissions: [deal_read]
+      globalPermissionsRealmScope: own
+
+  # What Kontor itself needs: the definitions of the permissions it evaluates.
+  - attributes:
+      name: kontor-service
+      displayName: Kontor service
+    relations:
+      globalPermissions: [permission_read]
+      globalPermissionsRealmScope: ownOrNull
+
+realms:
+  - attributes:
+      name: globex
+      displayName: Globex
+
+  - attributes:
+      name: acme
+      displayName: Acme
+    relations:
+      users:
+        - attributes:
+            name: alice
+            displayName: Alice Moreau
+            email: alice@example.com
+            password: $2b$10$JLZ.GgPJXajD/eLlSthCJ.yyheSqQc/sqxgfpHNZawPbK55ReyfnW # start12345, as a bcrypt hash
+          relations:
+            globalRoles: [sales]
+      clients:
+        - attributes:
+            name: kontor
+            displayName: Kontor
+            authMethod: secret
+            secret: kontor-demo-secret
+            secretHashed: true
+            grantTypes: authorization_code client_credentials
+            redirectUri: http://localhost:4000/callback
+            baseUrl: http://localhost:4000
+          relations:
+            globalRoles: [kontor-service]
+            globalScopes: [global, openid]

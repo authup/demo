@@ -1,0 +1,53 @@
+# Sample credentials throughout: run this on your own computer, not on a server.
+services:
+  kontor:
+    build: .
+    ports: ["127.0.0.1:4000:4000"]
+    environment:
+      AUTHUP_URL: http://localhost:3000 # for the browser
+      AUTHUP_INTERNAL_URL: http://authup:3000 # for Kontor
+    depends_on:
+      authup: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:4000/healthz"]
+      interval: 3s
+      retries: 20
+
+  authup:
+    image: authup/authup:1.0.0-beta.80
+    platform: linux/amd64
+    command: start
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      PUBLIC_URL: http://localhost:3000
+      DB_TYPE: postgres
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: authup
+      DB_PASSWORD: authup
+      DB_DATABASE: authup
+    volumes:
+      - ./authup:/etc/authup/provisioning:ro
+    depends_on:
+      postgres: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/readyz').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: authup
+      POSTGRES_PASSWORD: authup
+      POSTGRES_DB: authup
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "authup"]
+      interval: 2s
+      retries: 30
+
+volumes:
+  postgres:

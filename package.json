@@ -1,0 +1,19 @@
+{
+    "name": "@authup/demo",
+    "version": "0.0.0",
+    "private": true,
+    "description": "Kontor, a small sales app that shows how Authup decides which records each user may see.",
+    "license": "Apache-2.0",
+    "type": "module",
+    "repository": { "type": "git", "url": "git+https://github.com/authup/demo.git" },
+    "engines": { "node": ">=26.0.0" },
+    "scripts": {
+        "start": "node src/index.mjs",
+        "test": "node test/story.mjs"
+    },
+    "dependencies": {
+        "@authup/access": "1.0.0-beta.80",
+        "@rapiq/adapter-sql": "^2.12.0",
+        "@rapiq/core": "^2.12.0"
+    }
+}
