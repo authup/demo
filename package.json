@@ -12,7 +12,7 @@
         "test": "node test/story.mjs"
     },
     "dependencies": {
-        "@authup/access": "1.0.0-beta.80",
+        "@authup/access": "1.0.0-beta.82",
         "@rapiq/adapter-sql": "^2.12.0",
         "@rapiq/core": "^2.12.0"
     }

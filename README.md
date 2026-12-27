@@ -40,7 +40,7 @@ Kontor was not changed or restarted. Remove the rule, and the other deals are ba
 The rule lives in Authup. Kontor asks for it as a filter and uses it for the rows and for the totals, so both always match. This is the core of [`src/store.mjs`](src/store.mjs):
 
 ```js
-const scope = await scopeReadQuery(query, authorization, { names: ['deal_read'] });
+const scope = await scopeQuery(query, authorization, { names: ['deal_read'] });
 const { where, params } = new Adapter({ ...sqlite, rootAlias: 'deal' }).execute(scope.query);
 
 db.prepare(`SELECT * FROM deal WHERE ${where}`).all(...params);
