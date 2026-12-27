@@ -1,6 +1,6 @@
 // The table of Kontor, and the one place that decides which rows are read.
 import { DatabaseSync } from 'node:sqlite';
-import { scopeReadQuery } from '@authup/access';
+import { scopeQuery } from '@authup/access';
 import { Adapter, sqlite } from '@rapiq/adapter-sql';
 import { Pagination, Query } from '@rapiq/core';
 
@@ -19,7 +19,7 @@ export class DealStore {
 
     /** The deals this user may see, and totals over exactly the same rows. */
     async list(authorization) {
-        const scope = await scopeReadQuery(
+        const scope = await scopeQuery(
             new Query({ pagination: new Pagination(PAGE_SIZE, 0) }),
             authorization,
             { names: ['deal_read'] },
